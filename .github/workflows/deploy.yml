@@ -1,18 +1,21 @@
-name: Publicar en GitHub Pages
+name: Actualizar datos y publicar
 
 on:
   push:
     branches: [main]
+  schedule:
+    # Todos los días a las 15:17 UTC (9:17 a. m. en Ciudad de México)
+    - cron: '17 15 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,6 +27,25 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      - name: Descargar datos recientes (INEGI y Banxico)
+        env:
+          INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
+          BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
+        run: npm run actualizar
+
+      - name: Guardar datos nuevos en el repositorio
+        run: |
+          if git diff --quiet src/data/series.json; then
+            echo "Sin datos nuevos"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/series.json
+            git commit -m "Actualiza datos (INEGI y Banxico)"
+            git push
+          fi
+
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
