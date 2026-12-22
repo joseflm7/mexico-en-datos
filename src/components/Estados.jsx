@@ -12,9 +12,8 @@ const METRICAS = {
 
 const TOTAL = ESTADOS.reduce((s, e) => s + e.poblacion, 0);
 
-export default function Estados({ tema }) {
+export default function Estados({ tema, sel, setSel }) {
   const [metrica, setMetrica] = useState('poblacion');
-  const [sel, setSel] = useState('VER');
   const m = METRICAS[metrica];
 
   const ordenados = useMemo(
