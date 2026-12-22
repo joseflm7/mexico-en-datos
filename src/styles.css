@@ -114,3 +114,32 @@ td:not(:nth-child(2)), th:not(:nth-child(2)) { font-variant-numeric: tabular-num
 /* Fuentes y pie */
 .fuentes ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 14px; display: grid; gap: 6px; }
 .pie { margin-top: 56px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 14px; }
+
+/* Fecha de actualización */
+.actualizado { display: inline-flex; align-items: center; gap: 8px; margin: -12px 0 20px; font-size: 14px; color: var(--text-muted); }
+.punto { width: 8px; height: 8px; border-radius: 50%; background: #0aac23; box-shadow: 0 0 0 3px rgba(10,172,35,.18); }
+
+/* Buscador */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.buscador { position: relative; max-width: 640px; margin-bottom: 22px; }
+.buscador-caja { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; color: var(--text-muted); transition: border-color .15s, box-shadow .15s; }
+.buscador-caja:focus-within { border-color: var(--serie-1); box-shadow: 0 0 0 3px var(--accent-soft); }
+.buscador input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; padding: 13px 0; outline: none; }
+.buscador input::-webkit-search-cancel-button { cursor: pointer; }
+.buscador kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--text-muted); }
+.resultados { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.14); max-height: 420px; overflow: auto; }
+.resultados button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 14px; text-align: left; background: none; border: 0; color: var(--text); font: inherit; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.resultados button.activo { background: var(--accent-soft); }
+.res-texto { display: flex; flex-direction: column; min-width: 0; }
+.res-titulo { font-size: 15px; }
+.res-detalle { font-size: 13px; color: var(--text-muted); }
+.res-valor { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 15px; }
+.sin-res { padding: 10px; font-size: 14px; color: var(--text-muted); }
+.link { background: none; border: 0; padding: 0 3px; color: var(--serie-1); font: inherit; cursor: pointer; text-decoration: underline; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--text-muted); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip:hover { color: var(--text); border-color: var(--serie-1); }
+
+/* Resalta la sección a la que llevó el buscador */
+@keyframes destello { 0% { box-shadow: 0 0 0 0 var(--serie-1); } 30% { box-shadow: 0 0 0 4px var(--accent-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.destello .tarjeta, .destello.kpis .kpi { animation: destello 1.6s ease-out; }
