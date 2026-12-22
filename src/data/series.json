@@ -1,0 +1,55 @@
+{
+  "actualizado": "2026-12-22T19:00:00Z",
+  "origen": "manual",
+  "inflacion": {
+    "frecuencia": "anual",
+    "serie": [
+      { "periodo": "2015", "valor": 2.13 },
+      { "periodo": "2016", "valor": 3.36 },
+      { "periodo": "2017", "valor": 6.77 },
+      { "periodo": "2018", "valor": 4.83 },
+      { "periodo": "2019", "valor": 2.83 },
+      { "periodo": "2020", "valor": 3.15 },
+      { "periodo": "2021", "valor": 7.36 },
+      { "periodo": "2022", "valor": 7.82 },
+      { "periodo": "2023", "valor": 4.66 },
+      { "periodo": "2024", "valor": 4.21 },
+      { "periodo": "2025", "valor": 3.69 }
+    ],
+    "ultimo": { "periodo": "2026-11", "valor": 3.88 }
+  },
+  "desocupacion": {
+    "frecuencia": "anual",
+    "serie": [
+      { "periodo": "2022", "valor": 3.3 },
+      { "periodo": "2023", "valor": 2.8 },
+      { "periodo": "2024", "valor": 2.7 },
+      { "periodo": "2025", "valor": 2.7 }
+    ],
+    "ultimo": { "periodo": "2026-10", "valor": 3.0 }
+  },
+  "informalidad": {
+    "frecuencia": "mensual",
+    "serie": [],
+    "ultimo": { "periodo": "2026-10", "valor": 55.7 }
+  },
+  "pib": {
+    "frecuencia": "anual",
+    "serie": [
+      { "periodo": "2018", "valor": 2.0 },
+      { "periodo": "2019", "valor": -0.4 },
+      { "periodo": "2020", "valor": -8.4 },
+      { "periodo": "2021", "valor": 6.0 },
+      { "periodo": "2022", "valor": 3.7 },
+      { "periodo": "2023", "valor": 3.1 },
+      { "periodo": "2024", "valor": 1.4 },
+      { "periodo": "2025", "valor": 0.8 }
+    ],
+    "ultimo": { "periodo": "2026-T3", "valor": 3.3 }
+  },
+  "tipoCambio": {
+    "frecuencia": "diaria",
+    "serie": [],
+    "ultimo": { "periodo": "2026-12-11", "valor": 19.9222 }
+  }
+}

@@ -10,16 +10,20 @@ export const FUENTES = {
     url: 'https://www.inegi.org.mx/programas/eic/2025/'
   },
   pib: {
-    nombre: 'INEGI · Sistema de Cuentas Nacionales (PIB, cifras originales; 2025 estimación oportuna)',
+    nombre: 'INEGI · Producto Interno Bruto trimestral (Banco de Información Económica)',
     url: 'https://www.inegi.org.mx/temas/pib/'
   },
   inpc: {
-    nombre: 'INEGI · Índice Nacional de Precios al Consumidor (inflación anual a diciembre)',
-    url: 'https://www.inegi.org.mx/temas/inpc/'
+    nombre: 'Banxico (SIE) con datos del INEGI · Inflación anual del INPC',
+    url: 'https://www.banxico.org.mx/SieAPIRest/service/v1/'
   },
   enoe: {
-    nombre: 'INEGI · Encuesta Nacional de Ocupación y Empleo (promedio anual)',
+    nombre: 'INEGI · Encuesta Nacional de Ocupación y Empleo',
     url: 'https://www.inegi.org.mx/programas/enoe/15ymas/'
+  },
+  fix: {
+    nombre: 'Banxico (SIE) · Tipo de cambio FIX',
+    url: 'https://www.banxico.org.mx/tipcamb/main.do?page=tip&idioma=sp'
   },
   salud: {
     nombre: 'INEGI · Censo 2020; distribución por institución según IMCO con base en el Censo 2020',
@@ -76,43 +80,11 @@ export const ESTADOS = [
 ];
 export const ESCOLARIDAD_NACIONAL_2020 = 9.7;
 
-// Crecimiento real anual del PIB (%)
-export const PIB = [
-  { anio: 2018, valor: 2.0 },
-  { anio: 2019, valor: -0.4 },
-  { anio: 2020, valor: -8.4 },
-  { anio: 2021, valor: 6.0 },
-  { anio: 2022, valor: 3.7 },
-  { anio: 2023, valor: 3.1 },
-  { anio: 2024, valor: 1.4 },
-  { anio: 2025, valor: 0.5, preliminar: true }
-];
-
-// Inflación anual a diciembre (%)
-export const INFLACION = [
-  { anio: 2015, valor: 2.13 },
-  { anio: 2016, valor: 3.36 },
-  { anio: 2017, valor: 6.77 },
-  { anio: 2018, valor: 4.83 },
-  { anio: 2019, valor: 2.83 },
-  { anio: 2020, valor: 3.15 },
-  { anio: 2021, valor: 7.36 },
-  { anio: 2022, valor: 7.82 },
-  { anio: 2023, valor: 4.66 },
-  { anio: 2024, valor: 4.21 },
-  { anio: 2025, valor: 3.69 }
-];
 // Meta de Banxico: 3 % ± 1 punto
 export const META_BANXICO = { centro: 3, min: 2, max: 4 };
 
-// Tasa de desocupación, promedio anual (% de la PEA)
-export const DESOCUPACION = [
-  { anio: 2022, valor: 3.3 },
-  { anio: 2023, valor: 2.8 },
-  { anio: 2024, valor: 2.7 },
-  { anio: 2025, valor: 2.7 }
-];
-export const INFORMALIDAD_2025_T4 = 55.0;
+// Series económicas: se actualizan solas con scripts/actualizar.mjs (Banxico e INEGI)
+export { default as SERIES } from './series.json';
 
 // Salud (Censo 2020)
 export const SALUD = {
