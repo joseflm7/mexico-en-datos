@@ -61,10 +61,19 @@ export const bandaPlugin = {
     ctx.save();
     ctx.fillStyle = opts.color;
     ctx.fillRect(a.left, top, a.right - a.left, bottom - top);
-    ctx.fillStyle = opts.textColor;
+    // Leyenda arriba a la derecha: cuadrito del color de la banda + texto
     ctx.font = '12px system-ui, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(opts.label, a.right - 8, bottom - 8);
+    ctx.textBaseline = 'middle';
+    const y0 = a.top + 8;
+    const ancho = ctx.measureText(opts.label).width;
+    ctx.fillStyle = opts.textColor;
+    ctx.fillText(opts.label, a.right - 4, y0);
+    ctx.fillStyle = opts.color;
+    ctx.fillRect(a.right - 4 - ancho - 18, y0 - 6, 12, 12);
+    ctx.strokeStyle = opts.textColor;
+    ctx.globalAlpha = 0.35;
+    ctx.strokeRect(a.right - 4 - ancho - 18 + 0.5, y0 - 5.5, 11, 11);
     ctx.restore();
   }
 };
