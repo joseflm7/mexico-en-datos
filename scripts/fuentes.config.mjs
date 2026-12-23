@@ -8,7 +8,8 @@ export const DESDE = '2015-01-01';
 export const BANXICO = {
   inflacion: {
     id: 'SP30578',
-    debeContener: ['inflaci'],
+    // Banxico la titula "Índice Nacional de Precios al consumidor variación anual"
+    debeContener: ['precios', 'variacion anual'],
     descripcion: 'Inflación anual del INPC (mensual)'
   },
   tipoCambio: {
@@ -19,22 +20,24 @@ export const BANXICO = {
   }
 };
 
+// Fuente de datos de la API del INEGI (antes "BIE"; ahora "BIE-BISE")
+export const INEGI_FUENTE = 'BIE-BISE';
+
+// Claves verificadas en el Banco de Información Económica (BIE) del INEGI, dic. 2026
 export const INEGI = {
   desocupacion: {
-    id: '444612',
+    id: '444666',
     debeContener: ['desocupaci'],
-    descripcion: 'Tasa de desocupación nacional (mensual)'
+    descripcion: 'Tasa de desocupación, nacional, población total (ENOE mensual)'
   },
   informalidad: {
-    id: '444884',
+    id: '444673',
     debeContener: ['informalidad'],
-    descripcion: 'Tasa de informalidad laboral (mensual)'
+    descripcion: 'Tasa de informalidad laboral 1, nacional, población total (ENOE mensual)'
   },
   pib: {
-    id: '735879',
+    id: '733855',
     debeContener: ['producto interno bruto'],
-    descripcion: 'PIB trimestral a precios constantes, serie original',
-    // La API da el nivel del PIB; aquí se calcula la variación anual (vs. mismo trimestre del año anterior)
-    calcularVariacionAnual: true
+    descripcion: 'PIB trimestral, variación anual de los valores a precios de 2018'
   }
 };

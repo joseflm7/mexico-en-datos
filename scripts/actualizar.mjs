@@ -6,7 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { BANXICO, INEGI, DESDE } from './fuentes.config.mjs';
+import { BANXICO, INEGI, INEGI_FUENTE, DESDE } from './fuentes.config.mjs';
 
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ARCHIVO = process.env.SERIES_PATH ?? path.join(RAIZ, 'src/data/series.json');
@@ -52,11 +52,26 @@ async function banxico(cfg, desde) {
 const INEGI_BASE = 'https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml';
 
 async function inegi(cfg) {
-  const meta = await getJson(`${INEGI_BASE}/CL_INDICATOR/${cfg.id}/es/BIE/2.0/${INEGI_TOKEN}?type=json`);
-  const titulo = meta?.CODE?.[0]?.Description ?? '';
-  if (!valida(titulo, cfg.debeContener)) throw new Error(`el título no coincide: "${titulo}"`);
+  // Valida el nombre oficial de la serie. Si el catálogo no responde, se confía en la clave
+  // (las claves de fuentes.config.mjs se verificaron a mano en el BIE).
+  let titulo = '';
+  try {
+    const meta = await getJson(`${INEGI_BASE}/CL_INDICATOR/${cfg.id}/es/${INEGI_FUENTE}/2.0/${INEGI_TOKEN}?type=json`);
+    titulo = meta?.CODE?.[0]?.Description ?? '';
+  } catch (e) {
+    log(`    (aviso: no se pudo leer el catálogo del INEGI para ${cfg.id}: ${e.message})`);
+  }
+  if (titulo && !valida(titulo, cfg.debeContener)) throw new Error(`el título no coincide: "${titulo}"`);
 
-  const j = await getJson(`${INEGI_BASE}/INDICATOR/${cfg.id}/es/0700/false/BIE/2.0/${INEGI_TOKEN}?type=json`);
+  // Área geográfica nacional: "00" (formato actual) o "0700" (formato anterior del BIE)
+  let j, ultimoError;
+  for (const area of ['00', '0700']) {
+    try {
+      j = await getJson(`${INEGI_BASE}/INDICATOR/${cfg.id}/es/${area}/false/${INEGI_FUENTE}/2.0/${INEGI_TOKEN}?type=json`);
+      break;
+    } catch (e) { ultimoError = e; }
+  }
+  if (!j) throw ultimoError;
   const obs = j?.Series?.[0]?.OBSERVATIONS ?? [];
   const datos = obs
     .filter(o => o.OBS_VALUE !== null && o.OBS_VALUE !== '' && o.OBS_VALUE !== undefined)
@@ -87,16 +102,6 @@ function aMensual(datos) {
 
 function desdeAnio(serie, anio) {
   return serie.filter(d => Number(d.periodo.slice(0, 4)) >= anio);
-}
-
-function variacionAnualTrimestral(datos) {
-  const orden = [...datos].sort((a, b) => a.periodo.localeCompare(b.periodo));
-  const mapa = new Map(orden.map(d => [d.periodo, d.valor]));
-  return orden.flatMap(d => {
-    const [a, t] = d.periodo.split('-T');
-    const previo = mapa.get(`${Number(a) - 1}-T${t}`);
-    return previo ? [{ periodo: d.periodo, valor: redondea((d.valor / previo - 1) * 100, 1) }] : [];
-  });
 }
 
 // ---------- Principal ----------
@@ -149,11 +154,10 @@ export async function actualizar() {
 
     algunaOk |= await paso('PIB (INEGI)', async () => {
       const { datos } = await inegi(INEGI.pib);
-      const trim = esTrimestral(datos);
-      if (!trim) throw new Error('se esperaba una serie trimestral');
-      const niveles = datos.map(d => ({ periodo: periodoInegi(d.periodo, true), valor: d.valor }));
-      const serie = desdeAnio(variacionAnualTrimestral(niveles), 2018);
-      if (!serie.length) throw new Error('no se pudo calcular la variación anual');
+      if (!esTrimestral(datos)) throw new Error('se esperaba una serie trimestral');
+      const serie = desdeAnio(datos.map(d => ({ periodo: periodoInegi(d.periodo, true), valor: redondea(d.valor, 1) }))
+        .sort((a, b) => a.periodo.localeCompare(b.periodo)), 2018);
+      if (!serie.length) throw new Error('sin datos desde 2018');
       nuevo.pib = { frecuencia: 'trimestral', serie, ultimo: serie.at(-1) };
       return `${serie.length} trimestres, último ${serie.at(-1).periodo} = ${serie.at(-1).valor} %`;
     }, resumen);
