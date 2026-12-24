@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T20:39:49.560Z",
+  "actualizado": "2026-12-24T20:38:32.244Z",
   "origen": "api",
   "inflacion": {
     "frecuencia": "mensual",
@@ -1008,11 +1008,15 @@
       {
         "periodo": "2026-10",
         "valor": 3
+      },
+      {
+        "periodo": "2026-11",
+        "valor": 2.8
       }
     ],
     "ultimo": {
-      "periodo": "2026-10",
-      "valor": 3
+      "periodo": "2026-11",
+      "valor": 2.8
     }
   },
   "informalidad": {
@@ -1441,11 +1445,15 @@
       {
         "periodo": "2026-10",
         "valor": 55.7
+      },
+      {
+        "periodo": "2026-11",
+        "valor": 55.4
       }
     ],
     "ultimo": {
-      "periodo": "2026-10",
-      "valor": 55.7
+      "periodo": "2026-11",
+      "valor": 55.4
     }
   },
   "pib": {
@@ -1600,10 +1608,6 @@
   "tipoCambio": {
     "frecuencia": "diaria",
     "serie": [
-      {
-        "periodo": "2025-11-18",
-        "valor": 18.3728
-      },
       {
         "periodo": "2025-11-19",
         "valor": 18.341
@@ -2703,11 +2707,15 @@
       {
         "periodo": "2026-12-23",
         "valor": 19.9072
+      },
+      {
+        "periodo": "2026-12-24",
+        "valor": 19.851
       }
     ],
     "ultimo": {
-      "periodo": "2026-12-23",
-      "valor": 19.9072
+      "periodo": "2026-12-24",
+      "valor": 19.851
     }
   }
 }
