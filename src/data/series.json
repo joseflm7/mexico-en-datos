@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T19:44:26.198Z",
+  "actualizado": "2026-12-29T00:11:29.192Z",
   "origen": "api",
   "inflacion": {
     "frecuencia": "mensual",
@@ -2699,11 +2699,15 @@
       {
         "periodo": "2026-12-24",
         "valor": 19.851
+      },
+      {
+        "periodo": "2026-12-28",
+        "valor": 19.9152
       }
     ],
     "ultimo": {
-      "periodo": "2026-12-24",
-      "valor": 19.851
+      "periodo": "2026-12-28",
+      "valor": 19.9152
     }
   }
 }
