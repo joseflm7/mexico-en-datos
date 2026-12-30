@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T21:49:24.797Z",
+  "actualizado": "2026-12-30T21:20:53.251Z",
   "origen": "api",
   "inflacion": {
     "frecuencia": "mensual",
@@ -1609,10 +1609,6 @@
     "frecuencia": "diaria",
     "serie": [
       {
-        "periodo": "2025-11-24",
-        "valor": 18.4997
-      },
-      {
         "periodo": "2025-11-25",
         "valor": 18.4308
       },
@@ -2707,11 +2703,15 @@
       {
         "periodo": "2026-12-29",
         "valor": 19.8885
+      },
+      {
+        "periodo": "2026-12-30",
+        "valor": 20.0067
       }
     ],
     "ultimo": {
-      "periodo": "2026-12-29",
-      "valor": 19.8885
+      "periodo": "2026-12-30",
+      "valor": 20.0067
     }
   }
 }
