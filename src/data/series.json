@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T21:23:18.078Z",
+  "actualizado": "2027-01-01T21:41:57.254Z",
   "origen": "api",
   "inflacion": {
     "frecuencia": "mensual",
@@ -1608,10 +1608,6 @@
   "tipoCambio": {
     "frecuencia": "diaria",
     "serie": [
-      {
-        "periodo": "2025-11-26",
-        "valor": 18.356
-      },
       {
         "periodo": "2025-11-27",
         "valor": 18.3467
